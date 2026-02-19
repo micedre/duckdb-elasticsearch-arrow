@@ -1,5 +1,5 @@
 [package]
-name = "rusty_quack"
+name = "elasticsearch"
 version = "0.1.0"
 edition = "2021"
 
@@ -15,10 +15,14 @@ strip = true
 # src/wasm_lib.rs forwards to src/lib.rs so that we can change from cdylib
 # (that is needed while compiling natively) to staticlib (needed since the
 # actual linking will be done via emcc
-name = "rusty_quack"
+name = "elasticsearch"
 path = "src/wasm_lib.rs"
 crate-type = ["staticlib"]
 
 [dependencies]
 duckdb = { version = "=1.4.4", features = ["loadable-extension"] }
 libduckdb-sys = "=1.4.4"
+arrow = { version = "56", default-features = false, features = ["ipc"] }
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+serde_json = "1"
+url = "2"
