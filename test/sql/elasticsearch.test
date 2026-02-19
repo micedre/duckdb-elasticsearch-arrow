@@ -1,0 +1,17 @@
+# name: test/sql/elasticsearch.test
+# description: test elasticsearch extension
+# group: [elasticsearch]
+
+# Before we load the extension, the function does not exist.
+statement error
+SELECT * FROM elasticsearch_query('http://localhost:9200', 'FROM test');
+----
+Catalog Error: Table Function with name elasticsearch_query does not exist!
+
+# Require statement will ensure the extension is loaded from now on.
+require elasticsearch
+
+# Verify that calling the function against a non-existent server returns an error.
+statement error
+SELECT * FROM elasticsearch_query('http://localhost:19299', 'FROM test');
+----
